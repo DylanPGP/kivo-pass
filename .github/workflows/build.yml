@@ -1,0 +1,44 @@
+name: Build Kivo Pass
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+
+      - name: Pruebas unitarias (TOTP RFC 6238)
+        run: gradle --no-daemon testDebugUnitTest
+
+      - name: Compilar APK release (32 y 64 bits)
+        run: gradle --no-daemon assembleRelease
+
+      - name: APK 64 bits (arm64-v8a)
+        uses: actions/upload-artifact@v4
+        with:
+          name: KivoPass-arm64-v8a
+          path: app/build/outputs/apk/release/*arm64-v8a*.apk
+          if-no-files-found: error
+
+      - name: APK 32 bits (armeabi-v7a)
+        uses: actions/upload-artifact@v4
+        with:
+          name: KivoPass-armeabi-v7a
+          path: app/build/outputs/apk/release/*armeabi-v7a*.apk
+          if-no-files-found: error

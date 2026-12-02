@@ -1,0 +1,3 @@
+-keep class com.lambdapioneer.argon2kt.** { *; }
+-keepclassmembers class * { native <methods>; }
+-dontwarn javax.annotation.**
