@@ -32,11 +32,11 @@ class AppSettings(ctx: Context) {
 
     init { I18n.lang = lang }
 
-    fun setLang(v: String) { lang = v; I18n.lang = v; p.edit().putString("lang", v).apply() }
+    fun changeLang(v: String) { lang = v; I18n.lang = v; p.edit().putString("lang", v).apply() }
     fun setAutoLock(v: Int) { autoLockSec = v; p.edit().putInt("autolock", v).apply() }
-    fun setSecureScreen(v: Boolean) { secureScreen = v; p.edit().putBoolean("secure", v).apply() }
+    fun changeSecureScreen(v: Boolean) { secureScreen = v; p.edit().putBoolean("secure", v).apply() }
     fun setClipClear(v: Int) { clipClearSec = v; p.edit().putInt("clip", v).apply() }
-    fun setSiteIcons(v: Boolean) { siteIcons = v; p.edit().putBoolean("icons", v).apply() }
+    fun changeSiteIcons(v: Boolean) { siteIcons = v; p.edit().putBoolean("icons", v).apply() }
     fun setHintSeen() { hintSeen = true; p.edit().putBoolean("hint", true).apply() }
     fun clear() { p.edit().clear().apply() }
 }

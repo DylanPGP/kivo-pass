@@ -130,7 +130,7 @@ fun SettingsScreen(vm: AppViewModel) {
 
     Page(title = tr("Ajustes", "Settings"), onBack = { vm.pop() }) {
         Section(tr("Idioma", "Language")) {
-            Segmented(listOf("Español", "English"), if (s.lang == "en") 1 else 0, { s.setLang(if (it == 1) "en" else "es") })
+            Segmented(listOf("Español", "English"), if (s.lang == "en") 1 else 0, { s.changeLang(if (it == 1) "en" else "es") })
         }
         Section(tr("Seguridad de acceso", "Access security")) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -148,7 +148,7 @@ fun SettingsScreen(vm: AppViewModel) {
             SwitchRow(
                 tr("Bloquear capturas de pantalla", "Block screenshots"),
                 tr("También oculta Kivo en la vista de apps recientes.", "Also hides Kivo in the recent apps view."),
-                s.secureScreen, { s.setSecureScreen(it) },
+                s.secureScreen, { s.changeSecureScreen(it) },
             )
         }
         Section(tr("Portapapeles", "Clipboard")) {
@@ -165,7 +165,7 @@ fun SettingsScreen(vm: AppViewModel) {
                     "Usa la URL guardada para descargar el favicon directamente del propio sitio (sin servicios de terceros). Desactivado = nada sale del teléfono.",
                     "Uses the saved URL to download the favicon straight from the site itself (no third-party services). Off = nothing leaves your phone."
                 ),
-                s.siteIcons, { s.setSiteIcons(it) },
+                s.siteIcons, { s.changeSiteIcons(it) },
             )
         }
         Section(tr("Copia de seguridad cifrada", "Encrypted backup")) {
