@@ -312,9 +312,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val ok = withContext(Dispatchers.IO) {
                 runCatching {
-                    val pw = password.toByteArray()
-                    val bytes = Backup.export(snapshot, pw)
-                    pw.fill(0)
+                    val pw = password.toCharArray()
+                    val bytes = try { Backup.export(snapshot, pw) } finally { pw.fill('\u0000') }
                     ctx.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes) }
                 }.isSuccess
             }
@@ -330,8 +329,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             val r = withContext(Dispatchers.IO) {
                 runCatching {
                     val bytes = ctx.contentResolver.openInputStream(uri)!!.use { it.readBytes() }
-                    val pw = password.toByteArray()
-                    try { Backup.import(bytes, pw) } finally { pw.fill(0) }
+                    val pw = password.toCharArray()
+                    try { Backup.import(bytes, pw) } finally { pw.fill('\u0000') }
                 }
             }
             busy = false
